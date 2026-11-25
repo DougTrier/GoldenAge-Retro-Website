@@ -1,0 +1,5 @@
+# Goldenage Retro website: nothing generated or local is published.
+/site/downloads/
+.DS_Store
+Thumbs.db
+*.local.*

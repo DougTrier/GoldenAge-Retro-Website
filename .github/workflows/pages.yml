@@ -1,0 +1,72 @@
+# Goldenage Retro
+# Copyright © 2026 Doug Trier
+#
+# Licensed under the Apache License, Version 2.0.
+# See the LICENSE file in the project root for license information.
+# SPDX-License-Identifier: Apache-2.0
+
+# Publishes site/ (the Goldenage Retro website) to GitHub Pages, at
+# https://dougtrier.github.io/GoldenAge-Retro-Website/, whenever main changes it.
+# Settings -> Pages -> Source must be "GitHub Actions".
+# The release APK is mirrored onto the site only after it matches the .sha256 file published with it on the
+# app's release, and the page then shows that checksum, the file's size and the release date: nothing on the page is
+# typed by hand after signing, and a release missing either file stops the publication. Its GitHub Pages actions are
+# pinned to exact commits.
+name: Publish the website
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Stage the verified 1.33.0.0 download and fill the page from it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag='v1.33.0.0+8'
+          apk='GoldenAge-Retro-1.33.0.0.apk'
+          mirror=site/downloads/v1.33.0.0
+          mkdir -p "$mirror"
+          gh release download "$tag" --repo DougTrier/GoldenAge-Retro --dir "$mirror"             --pattern "$apk" --pattern "$apk.sha256"
+          # The published checksum file is one line naming exactly this APK, and the APK matches it.
+          sidecar="$mirror/$apk.sha256"
+          [ "$(wc -l < "$sidecar")" -eq 1 ]
+          [ "$(awk '{ sub(/^\*/, "", $2); print $2 }' "$sidecar")" = "$apk" ]
+          (cd "$mirror" && sha256sum --check --strict "$apk.sha256")
+          sha=$(awk '{ print $1 }' "$sidecar")
+          [[ "$sha" =~ ^[0-9a-f]{64}$ ]]
+          # The digest shown on the page is the APK's own, computed here.
+          [ "$(sha256sum "$mirror/$apk" | awk '{ print $1 }')" = "$sha" ]
+          size=$(awk -v b="$(stat -c %s "$mirror/$apk")" 'BEGIN { printf "%.1f", b / 1000000 }')
+          published=$(gh release view "$tag" --repo DougTrier/GoldenAge-Retro --json publishedAt --jq .publishedAt)
+          # Exactly GitHub's UTC timestamp: blank, whitespace, null or any other text stops the publish.
+          [[ "$published" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]
+          date=$(date -u -d "$published" '+%B %-d, %Y')
+          [ -n "$date" ]
+          sed -i -e "s/{{APK_SHA256}}/$sha/g" -e "s/{{APK_SIZE_MB}}/$size/g" -e "s/{{RELEASE_DATE}}/$date/g" site/index.html
+          if grep -q '{{[A-Z0-9_]*}}' site/index.html; then echo 'A page placeholder was not filled' >&2; exit 1; fi
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
