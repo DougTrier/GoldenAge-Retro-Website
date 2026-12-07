@@ -172,3 +172,36 @@ section[id]{scroll-margin-top:0}
 
 /* Release 1.33.0.0: install steps and checksum (download section) */
 .install-steps{margin:22px 0 18px;padding-left:22px;display:grid;gap:12px;font-size:15px;line-height:1.7}.install-steps li::marker{color:var(--gold);font-weight:600}.release-button{width:100%;margin-top:31px;justify-content:center}.checksum{margin:18px auto 6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-align:left}.checksum span{display:block;font-size:10px;letter-spacing:.12em;color:var(--gold);margin-bottom:6px}.checksum code{display:block;font-size:12px;line-height:1.6;word-break:break-all;color:var(--text)}.questions details p code{font-size:13px;word-break:break-all}@media(max-width:430px){.install-steps{font-size:14px}.checksum code{font-size:11px}}
+
+/* Emulator connector showcase: interactive platform & standalone filter. */
+.emulator-band{background:radial-gradient(ellipse at 80% 15%,#16324f66,transparent 60%),#08162b;border-block:1px solid #1e314b}
+.emu-header{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end;margin-bottom:36px}
+.emu-header h2{margin-bottom:0}
+.emu-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+.emu-metric{background:var(--inset);border:1px solid #32465f;border-radius:12px;padding:22px 24px}
+.emu-metric strong{display:block;font-size:clamp(30px,3vw,42px);line-height:1.05;color:var(--gold);letter-spacing:-.03em}
+.emu-metric span{display:block;font-size:14px;color:var(--text);font-weight:600;margin-top:6px}
+.emu-metric small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.emu-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:26px;padding:16px 18px;background:#0b1a30;border:1px solid #2b3e57;border-radius:12px}
+.emu-filters{display:flex;flex-wrap:wrap;gap:8px}
+.emu-filter{background:transparent;border:1px solid #3a4f6b;color:var(--muted);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;min-height:38px;transition:all .15s}
+.emu-filter:hover{border-color:var(--gold);color:var(--text)}
+.emu-filter[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.emu-search{flex:1 1 240px;max-width:340px;background:#071327;border:1px solid #415775;border-radius:8px;color:var(--text);padding:10px 14px;font:inherit;font-size:14px}
+.emu-search:focus{outline:2px solid var(--cyan);border-color:var(--cyan)}
+.emu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.emu-card{background:linear-gradient(160deg,#10233d99,#0a172b);border:1px solid #2c405b;border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s,transform .15s}
+.emu-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.emu-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.emu-card h3{font-size:18px;color:var(--text)}
+.emu-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid #2e5d61;background:#0d2c36;color:var(--cyan);white-space:nowrap}
+.emu-badge.single{border-color:#5a523c;background:#231f16;color:var(--gold)}
+.emu-pills{display:flex;flex-wrap:wrap;gap:7px}
+.emu-pill{font-size:12px;color:var(--text);background:#071327;border:1px solid #354b68;border-radius:6px;padding:4px 9px;line-height:1.3}
+.emu-note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:auto;padding-top:6px;border-top:1px solid #1e3049}
+.emu-footer-callout{margin-top:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:24px 28px;border:1px solid #6b5c3f;border-radius:12px;background:radial-gradient(ellipse at left,#26241788,transparent 65%),#0b1a30}
+.emu-footer-callout h3{font-size:21px;color:var(--gold);margin-bottom:6px}
+.emu-footer-callout p{font-size:14px;line-height:1.7}
+.emu-footer-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+@media(max-width:1050px){.emu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.emu-header,.emu-footer-callout{grid-template-columns:1fr;gap:24px}.emu-footer-links{justify-content:flex-start}}
+@media(max-width:680px){.emu-grid,.emu-metrics{grid-template-columns:1fr}}
