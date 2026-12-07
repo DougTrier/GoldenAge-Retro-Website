@@ -205,3 +205,19 @@ section[id]{scroll-margin-top:0}
 .emu-footer-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
 @media(max-width:1050px){.emu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.emu-header,.emu-footer-callout{grid-template-columns:1fr;gap:24px}.emu-footer-links{justify-content:flex-start}}
 @media(max-width:680px){.emu-grid,.emu-metrics{grid-template-columns:1fr}}
+
+/* Frontend comparison section: scannable cards + side-by-side summary table. */
+.compare-band{background:radial-gradient(ellipse at 18% 12%,#19334d55,transparent 62%),#071428;border-bottom:1px solid #1e314b}
+.compare-header{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end;margin-bottom:34px}
+.compare-header h2{margin-bottom:0}
+.compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:32px}
+.compare-card{background:linear-gradient(160deg,#10233d99,#0a172b);border:1px solid #2c405b;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.compare-num{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--gold)}
+.compare-card h3{font-size:18px;color:var(--text);line-height:1.35}
+.compare-card p{font-size:14px;color:var(--muted);line-height:1.68;margin:0}
+.compare-card strong{color:var(--text)}
+.compare-table-wrap{margin-top:8px}
+.compare-table .compare-col-ga{background:rgba(106,245,235,.06);border-left:1px solid rgba(106,245,235,.22);border-right:1px solid rgba(106,245,235,.22)}
+.compare-table thead .compare-col-ga{color:var(--gold)}
+@media(max-width:1050px){.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-header{grid-template-columns:1fr;gap:22px}}
+@media(max-width:680px){.compare-grid{grid-template-columns:1fr}}
