@@ -8,6 +8,8 @@
  */
 (() => {
   'use strict';
+
+  // Mobile header navigation menu
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#site-nav');
   if (toggle && nav) {
@@ -28,12 +30,47 @@
     });
     window.matchMedia('(min-width:801px)').addEventListener('change', closeMenu);
   }
+
+  // Interactive 6-view real-hardware screenshot gallery
   const views = {
-    library: { title: 'The Library', alt: 'Library with fictional Astral Courier and Cloud Harbor Dash covers', caption: 'The Library · GoldenAge Retro' },
-    search: { title: 'Typed Library search', alt: 'Orbit typed into Library search returns the fictional game Deep Orbit', caption: 'Search · GoldenAge Retro' },
-    themes: { title: 'Midnight Arcade — a custom GoldenAge look', alt: 'Actual Thor Library with Midnight Arcade indigo panels, amber controls and seaside artwork; fictional demo covers', caption: 'Midnight Arcade · GoldenAge Retro', note: 'A custom look captured in GoldenAge Retro with fictional demonstration content.' },
-    settings: { title: 'Library and files settings', alt: 'The actual Library and files settings page', caption: 'Settings · GoldenAge Retro' }
+    library: {
+      title: 'The Library',
+      alt: 'Library with fictional Astral Courier and Cloud Harbor Dash covers',
+      caption: 'The Library · Cover wall & instant platform filtering',
+      note: 'Genuine GoldenAge Retro interface with fictional demonstration content.'
+    },
+    'lower-deck': {
+      title: 'Dual-Screen Lower Command Deck',
+      alt: 'AYN Thor lower 3.92-inch display running the touchable Midnight Glass Manual and chapter deck',
+      caption: 'Lower Command Deck · Live touch controls on AYN Thor',
+      note: 'Actual AYN Thor dual-screen capture showing the touchable lower command deck.'
+    },
+    'manual-glass': {
+      title: 'Midnight Glass Manual & Context Help',
+      alt: 'AYN Thor upper display showing the Midnight Glass offline Manual with Guide & Resources',
+      caption: 'Offline Manual · Searchable guide & Follow Settings on AYN Thor',
+      note: 'Actual AYN Thor capture of the built-in offline Manual.'
+    },
+    'emulators-hub': {
+      title: 'Emulators & Cores Hub',
+      alt: 'Retroid Pocket 5 showing 16 detected emulators with Obtainium App Sources and BIOS shortcuts',
+      caption: 'Emulators & Cores · Auto-detected standalone players & RetroArch',
+      note: 'Actual Retroid Pocket 5 capture of the Emulators & Cores Settings Hub.'
+    },
+    onboarding: {
+      title: '3-Step First-Run Setup',
+      alt: 'Retroid Pocket 5 showing the guided 3-step First-Run Setup checklist with 16 detected emulators',
+      caption: 'First-Run Setup · Guided 3-step launch checklist on Retroid Pocket 5',
+      note: 'Actual Retroid Pocket 5 capture of the guided 3-step onboarding card.'
+    },
+    settings: {
+      title: 'Settings & Controller Bar',
+      alt: 'Retroid Pocket 5 showing Midnight Glass Settings tiles, Emulators & Cores button, and L1/R1 gamepad hint bar',
+      caption: 'Settings · Midnight Glass tiles & L1/R1 bumper navigation',
+      note: 'Actual Retroid Pocket 5 capture of Settings with gamepad hint bar.'
+    }
   };
+
   const options = document.querySelector('.gallery-options');
   const mainImage = document.querySelector('#gallery-image');
   if (options && mainImage) {
@@ -52,7 +89,7 @@
       for (const link of [document.querySelector('#gallery-image-link'), document.querySelector('#gallery-open')]) {
         link.href = url;
         link.dataset.title = view.title;
-        link.dataset.note = view.note || 'Genuine GoldenAge Retro interface with fictional demonstration content.';
+        link.dataset.note = view.note;
       }
     });
     options.addEventListener('keydown', e => {
@@ -60,14 +97,72 @@
       const buttons = [...options.querySelectorAll('button')], i = buttons.indexOf(document.activeElement);
       if (i < 0) return;
       e.preventDefault();
-      const next = e.key === 'Home' ? 0 : e.key === 'End' ? buttons.length - 1 : (i + (['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : -1) + buttons.length) % buttons.length;
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? buttons.length - 1
+        : (i + (['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : -1) + buttons.length) % buttons.length;
       buttons[next].focus();
       buttons[next].click();
     });
   }
-  const viewer = document.querySelector('#image-viewer'), image = document.querySelector('#viewer-image');
+
+  // Mobile competitor pill switcher for #compare matrix (zero horizontal slicing on phones)
+  const cmpSwitcher = document.querySelector('.compare-mobile-switcher');
+  const cmpTable = document.querySelector('.compare-matrix');
+  if (cmpSwitcher && cmpTable) {
+    cmpSwitcher.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-vs]');
+      if (!btn) return;
+      const vs = btn.dataset.vs;
+      cmpTable.dataset.mobileVs = vs;
+      cmpSwitcher.querySelectorAll('button[data-vs]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+    });
+  }
+
+  // One-click Copy SHA-256 button
+  const copyBtn = document.querySelector('#copy-sha256');
+  const shaCode = document.querySelector('#release-sha256');
+  if (copyBtn && shaCode) {
+    copyBtn.addEventListener('click', async () => {
+      const hash = (shaCode.dataset.fullHash || shaCode.textContent || '').replace(/\s+/g, '');
+      const original = copyBtn.dataset.label || 'Copy SHA-256';
+      try {
+        await navigator.clipboard.writeText(hash);
+        copyBtn.textContent = 'Copied ✓';
+        copyBtn.classList.add('is-copied');
+      } catch (_) {
+        const range = document.createRange();
+        range.selectNodeContents(shaCode);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        copyBtn.textContent = 'Selected';
+      }
+      window.setTimeout(() => {
+        copyBtn.textContent = original;
+        copyBtn.classList.remove('is-copied');
+      }, 2200);
+    });
+  }
+
+  // Accessible Lightbox / Hardware Profile Modal (prevents empty top strip while loading)
+  const viewer = document.querySelector('#image-viewer');
+  const image = document.querySelector('#viewer-image');
+  const mediaBox = document.querySelector('.viewer-media');
   let returnFocus = null;
-  if (viewer && typeof viewer.showModal === 'function') {
+  if (viewer && image && typeof viewer.showModal === 'function') {
+    const syncMedia = () => {
+      if (!mediaBox) return;
+      const ok = image.complete && image.naturalWidth > 0 && !image.classList.contains('is-error');
+      mediaBox.classList.toggle('is-ready', ok);
+    };
+    image.addEventListener('load', syncMedia);
+    image.addEventListener('error', () => {
+      image.classList.add('is-error');
+      if (mediaBox) mediaBox.classList.remove('is-ready');
+      document.querySelector('#viewer-note').textContent = 'This image could not load. Close this view and try again.';
+    });
+
     document.addEventListener('click', e => {
       const trigger = e.target.closest('a[data-enlarge]');
       if (!trigger || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -78,7 +173,9 @@
       document.querySelector('#viewer-note').textContent = trigger.dataset.note || '';
       image.alt = source?.alt || trigger.dataset.title || 'Actual GoldenAge Retro capture';
       image.classList.remove('is-error');
+      if (mediaBox) mediaBox.classList.remove('is-ready');
       image.src = trigger.href;
+      syncMedia();
       const profile = document.querySelector('#viewer-profile');
       const template = trigger.querySelector('template.hardware-profile');
       profile.replaceChildren();
@@ -90,16 +187,18 @@
       document.body.classList.add('viewer-open');
       document.querySelector('#viewer-close').focus();
     });
+
     document.querySelector('#viewer-close').addEventListener('click', () => viewer.close());
     viewer.addEventListener('click', e => {
       if (e.target !== viewer) return;
       const r = viewer.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
     });
-    viewer.addEventListener('close', () => { document.body.classList.remove('viewer-open'); returnFocus?.focus(); });
-    image.addEventListener('error', () => {
-      image.classList.add('is-error');
-      document.querySelector('#viewer-note').textContent = 'This image could not load. Close this view and try again.';
+    viewer.addEventListener('close', () => {
+      document.body.classList.remove('viewer-open');
+      const profile = document.querySelector('#viewer-profile');
+      if (profile) { profile.replaceChildren(); profile.hidden = true; }
+      returnFocus?.focus();
     });
   }
 })();
