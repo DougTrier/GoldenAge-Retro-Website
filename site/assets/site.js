@@ -41,33 +41,33 @@
     },
     'lower-deck': {
       title: 'Dual-Screen Lower Command Deck',
-      alt: 'AYN Thor lower 3.92-inch display running the touchable Midnight Glass Manual and chapter deck',
-      caption: 'Lower Command Deck · Live touch controls on AYN Thor',
-      note: 'Actual AYN Thor dual-screen capture showing the touchable lower command deck.'
+      alt: 'AYN Thor lower 3.92-inch display running the Polished Neon-Gold Settings Navigator command deck',
+      caption: 'Lower Command Deck · Polished Neon-Gold touch controls on AYN Thor',
+      note: 'Actual AYN Thor dual-screen capture running GoldenAge Retro with Polished Neon-Gold controls.'
     },
     'manual-glass': {
       title: 'Midnight Glass Manual & Context Help',
-      alt: 'AYN Thor upper display showing the Midnight Glass offline Manual with Guide & Resources',
+      alt: 'AYN Thor upper display showing the Midnight Glass offline Manual with Neon-Gold navigation tabs',
       caption: 'Offline Manual · Searchable guide & Follow Settings on AYN Thor',
-      note: 'Actual AYN Thor capture of the built-in offline Manual.'
+      note: 'Actual AYN Thor capture of the built-in Midnight Glass offline Manual.'
     },
     'emulators-hub': {
       title: 'Emulators & Cores Hub',
-      alt: 'Retroid Pocket 5 showing 16 detected emulators with Obtainium App Sources and BIOS shortcuts',
-      caption: 'Emulators & Cores · Auto-detected standalone players & RetroArch',
-      note: 'Actual Retroid Pocket 5 capture of the Emulators & Cores Settings Hub.'
+      alt: 'AYN Thor showing 72 installed emulators and 33 verified RetroArch cores with Obtainium Sources and BIOS shortcuts',
+      caption: 'Emulators & Cores · Auto-detected standalone players & RetroArch cores',
+      note: 'Actual AYN Thor capture of the Emulators & Cores Settings Hub.'
     },
     onboarding: {
-      title: '3-Step First-Run Setup',
-      alt: 'Retroid Pocket 5 showing the guided 3-step First-Run Setup checklist with 16 detected emulators',
-      caption: 'First-Run Setup · Guided 3-step launch checklist on Retroid Pocket 5',
-      note: 'Actual Retroid Pocket 5 capture of the guided 3-step onboarding card.'
+      title: 'Quick-Scan First-Run Setup',
+      alt: 'GoldenAge Retro Quick-Scan setup card with Scan internal storage, Choose another folder, and Emulators Hub',
+      caption: 'First-Run Setup · One-tap ROM folder approval & Emulators Hub',
+      note: 'Actual capture of the Quick-Scan first-run setup experience.'
     },
     settings: {
       title: 'Settings & Controller Bar',
-      alt: 'Retroid Pocket 5 showing Midnight Glass Settings tiles, Emulators & Cores button, and L1/R1 gamepad hint bar',
+      alt: 'AYN Thor showing Midnight Glass Settings tiles, Emulators & Cores button, Neon-Gold tabs, and L1/R1 gamepad hint bar',
       caption: 'Settings · Midnight Glass tiles & L1/R1 bumper navigation',
-      note: 'Actual Retroid Pocket 5 capture of Settings with gamepad hint bar.'
+      note: 'Actual AYN Thor capture of Settings with Midnight Glass tiles and gamepad hint bar.'
     }
   };
 
