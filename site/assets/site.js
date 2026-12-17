@@ -31,6 +31,23 @@
     window.matchMedia('(min-width:801px)').addEventListener('change', closeMenu);
   }
 
+  // Keep the walkthrough on the selected view until the reader chooses another.
+  const hop = document.querySelector('#the-hop');
+  if (hop) {
+    const choices = hop.querySelector('.hop-choices');
+    const buttons = choices.querySelectorAll('button');
+    choices.addEventListener('click', event => {
+      const selected = event.target.closest('button');
+      if (!selected) return;
+      for (const button of buttons) {
+        const active = button === selected;
+        button.setAttribute('aria-pressed', String(active));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+      }
+    });
+    choices.hidden = false;
+  }
+
   // Interactive 6-view real-hardware screenshot gallery
   const views = {
     library: {
