@@ -313,7 +313,7 @@ h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.035em;margin:14px 0 18px}
 .wide-note{max-width:1000px}
 
 /* Download & Checksum Copy UX */
-.release-section{display:grid;grid-template-columns:1fr .92fr;gap:76px;align-items:center}
+.release-section{display:grid;grid-template-columns:1fr .92fr;gap:76px;align-items:center;padding-block:48px 64px;scroll-margin-top:64px}
 .install-steps{margin:20px 0 16px;padding-left:22px;display:grid;gap:10px;font-size:15px;line-height:1.65}
 .install-steps li::marker{color:var(--gold);font-weight:600}
 .release-panel{padding:32px 28px;text-align:center;border:1px solid #62563f;border-radius:14px;background:radial-gradient(ellipse at top,#29333055,transparent 70%),var(--inset)}
