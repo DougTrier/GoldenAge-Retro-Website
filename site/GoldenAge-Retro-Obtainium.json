@@ -1,0 +1,11 @@
+{
+  "apps": [
+    {
+      "id": "com.goldenageretro.launcher",
+      "url": "https://github.com/DougTrier/GoldenAge-Retro",
+      "author": "DougTrier",
+      "name": "GoldenAge Retro",
+      "additionalSettings": "{\"includePrereleases\":false,\"versionExtractionRegEx\":\"\\\\+([0-9]+)$\",\"matchGroupToUse\":\"1\",\"useVersionCodeAsOSVersion\":true}"
+    }
+  ]
+}
